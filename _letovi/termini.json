@@ -1,31 +1,31 @@
 {
-  "generisano": "23.12.2026 08:17",
-  "period": "24.12.2026 – 21.02.2027",
+  "generisano": "24.12.2026 09:53",
+  "period": "25.12.2026 – 22.02.2027",
   "destinacije": {
     "bukurest": [
       {
-        "polazak": "2027-01-13",
-        "povratak": "2027-01-15",
+        "polazak": "2027-01-07",
+        "povratak": "2027-01-09",
         "noci": 2
       },
       {
-        "polazak": "2027-01-13",
-        "povratak": "2027-01-16",
+        "polazak": "2027-01-07",
+        "povratak": "2027-01-10",
         "noci": 3
       },
       {
-        "polazak": "2027-01-14",
-        "povratak": "2027-01-16",
-        "noci": 2
-      },
-      {
-        "polazak": "2027-01-15",
-        "povratak": "2027-01-19",
+        "polazak": "2027-01-07",
+        "povratak": "2027-01-11",
         "noci": 4
       },
       {
-        "polazak": "2027-01-16",
-        "povratak": "2027-01-19",
+        "polazak": "2027-01-08",
+        "povratak": "2027-01-10",
+        "noci": 2
+      },
+      {
+        "polazak": "2027-01-08",
+        "povratak": "2027-01-11",
         "noci": 3
       }
     ],
@@ -41,22 +41,27 @@
         "noci": 3
       },
       {
-        "polazak": "2027-01-14",
-        "povratak": "2027-01-16",
-        "noci": 2
-      },
-      {
-        "polazak": "2027-01-14",
-        "povratak": "2027-01-18",
+        "polazak": "2027-01-15",
+        "povratak": "2027-01-19",
         "noci": 4
       },
       {
-        "polazak": "2027-01-15",
-        "povratak": "2027-01-18",
+        "polazak": "2027-01-16",
+        "povratak": "2027-01-19",
+        "noci": 3
+      },
+      {
+        "polazak": "2027-01-18",
+        "povratak": "2027-01-21",
         "noci": 3
       }
     ],
     "stokholm": [
+      {
+        "polazak": "2027-01-30",
+        "povratak": "2027-02-02",
+        "noci": 3
+      },
       {
         "polazak": "2027-02-06",
         "povratak": "2027-02-09",
@@ -76,65 +81,60 @@
         "polazak": "2027-01-26",
         "povratak": "2027-01-30",
         "noci": 4
-      },
-      {
-        "polazak": "2027-01-30",
-        "povratak": "2027-02-02",
-        "noci": 3
       }
     ],
     "malme": [
+      {
+        "polazak": "2027-01-29",
+        "povratak": "2027-02-01",
+        "noci": 3
+      },
       {
         "polazak": "2027-02-01",
         "povratak": "2027-02-05",
         "noci": 4
       },
       {
-        "polazak": "2027-01-29",
-        "povratak": "2027-01-31",
-        "noci": 2
+        "polazak": "2027-01-18",
+        "povratak": "2027-01-22",
+        "noci": 4
       },
       {
         "polazak": "2027-01-29",
-        "povratak": "2027-02-01",
-        "noci": 3
+        "povratak": "2027-01-31",
+        "noci": 2
       },
       {
         "polazak": "2027-02-05",
         "povratak": "2027-02-07",
         "noci": 2
-      },
-      {
-        "polazak": "2027-02-05",
-        "povratak": "2027-02-08",
-        "noci": 3
       }
     ],
     "atina": [
       {
-        "polazak": "2027-01-16",
-        "povratak": "2027-01-19",
+        "polazak": "2027-01-18",
+        "povratak": "2027-01-21",
         "noci": 3
       },
       {
-        "polazak": "2027-01-28",
-        "povratak": "2027-01-31",
-        "noci": 3
+        "polazak": "2027-01-19",
+        "povratak": "2027-01-21",
+        "noci": 2
       },
       {
-        "polazak": "2027-01-28",
-        "povratak": "2027-02-01",
+        "polazak": "2027-01-19",
+        "povratak": "2027-01-23",
         "noci": 4
       },
       {
-        "polazak": "2027-02-03",
-        "povratak": "2027-02-06",
-        "noci": 3
+        "polazak": "2027-01-21",
+        "povratak": "2027-01-23",
+        "noci": 2
       },
       {
         "polazak": "2027-02-04",
-        "povratak": "2027-02-06",
-        "noci": 2
+        "povratak": "2027-02-08",
+        "noci": 4
       }
     ],
     "larnaka": [
@@ -149,6 +149,11 @@
         "noci": 4
       },
       {
+        "polazak": "2027-02-22",
+        "povratak": "2027-02-26",
+        "noci": 4
+      },
+      {
         "polazak": "2027-01-14",
         "povratak": "2027-01-18",
         "noci": 4
@@ -157,18 +162,13 @@
         "polazak": "2027-01-14",
         "povratak": "2027-01-19",
         "noci": 5
-      },
-      {
-        "polazak": "2027-01-24",
-        "povratak": "2027-01-29",
-        "noci": 5
       }
     ],
     "alikante": [
       {
-        "polazak": "2027-02-09",
-        "povratak": "2027-02-13",
-        "noci": 4
+        "polazak": "2027-02-06",
+        "povratak": "2027-02-09",
+        "noci": 3
       },
       {
         "polazak": "2027-01-26",
@@ -176,9 +176,9 @@
         "noci": 4
       },
       {
-        "polazak": "2027-02-06",
-        "povratak": "2027-02-09",
-        "noci": 3
+        "polazak": "2027-02-09",
+        "povratak": "2027-02-13",
+        "noci": 4
       },
       {
         "polazak": "2027-01-19",
@@ -186,8 +186,8 @@
         "noci": 4
       },
       {
-        "polazak": "2027-01-23",
-        "povratak": "2027-01-26",
+        "polazak": "2027-01-30",
+        "povratak": "2027-02-02",
         "noci": 3
       }
     ],
@@ -230,13 +230,13 @@
         "noci": 2
       },
       {
-        "polazak": "2027-02-08",
-        "povratak": "2027-02-12",
+        "polazak": "2027-02-01",
+        "povratak": "2027-02-05",
         "noci": 4
       },
       {
-        "polazak": "2027-02-01",
-        "povratak": "2027-02-05",
+        "polazak": "2027-02-08",
+        "povratak": "2027-02-12",
         "noci": 4
       },
       {
@@ -252,31 +252,41 @@
         "noci": 5
       },
       {
-        "polazak": "2027-02-09",
-        "povratak": "2027-02-14",
-        "noci": 5
-      },
-      {
         "polazak": "2027-02-04",
         "povratak": "2027-02-09",
         "noci": 5
       },
       {
-        "polazak": "2027-02-18",
-        "povratak": "2027-02-23",
+        "polazak": "2027-02-09",
+        "povratak": "2027-02-14",
         "noci": 5
       },
       {
         "polazak": "2027-02-21",
         "povratak": "2027-02-25",
         "noci": 4
+      },
+      {
+        "polazak": "2027-02-18",
+        "povratak": "2027-02-23",
+        "noci": 5
       }
     ],
     "madrid": [
       {
+        "polazak": "2027-02-22",
+        "povratak": "2027-02-24",
+        "noci": 2
+      },
+      {
         "polazak": "2027-01-31",
         "povratak": "2027-02-03",
         "noci": 3
+      },
+      {
+        "polazak": "2027-02-01",
+        "povratak": "2027-02-03",
+        "noci": 2
       },
       {
         "polazak": "2027-02-07",
@@ -287,19 +297,14 @@
         "polazak": "2026-12-25",
         "povratak": "2026-12-28",
         "noci": 3
-      },
-      {
-        "polazak": "2027-02-01",
-        "povratak": "2027-02-03",
-        "noci": 2
-      },
-      {
-        "polazak": "2027-02-06",
-        "povratak": "2027-02-08",
-        "noci": 2
       }
     ],
     "pariz": [
+      {
+        "polazak": "2027-01-22",
+        "povratak": "2027-01-25",
+        "noci": 3
+      },
       {
         "polazak": "2027-01-24",
         "povratak": "2027-01-27",
@@ -312,17 +317,12 @@
       },
       {
         "polazak": "2027-01-29",
-        "povratak": "2027-02-01",
-        "noci": 3
-      },
-      {
-        "polazak": "2027-02-01",
-        "povratak": "2027-02-03",
+        "povratak": "2027-01-31",
         "noci": 2
       },
       {
-        "polazak": "2027-02-05",
-        "povratak": "2027-02-08",
+        "polazak": "2027-01-29",
+        "povratak": "2027-02-01",
         "noci": 3
       }
     ],
@@ -360,11 +360,6 @@
         "noci": 4
       },
       {
-        "polazak": "2027-02-08",
-        "povratak": "2027-02-12",
-        "noci": 4
-      },
-      {
         "polazak": "2027-02-05",
         "povratak": "2027-02-07",
         "noci": 2
@@ -375,8 +370,13 @@
         "noci": 3
       },
       {
-        "polazak": "2026-12-27",
-        "povratak": "2026-12-31",
+        "polazak": "2027-02-08",
+        "povratak": "2027-02-12",
+        "noci": 4
+      },
+      {
+        "polazak": "2027-02-01",
+        "povratak": "2027-02-05",
         "noci": 4
       }
     ]
