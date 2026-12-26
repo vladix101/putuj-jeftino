@@ -39,6 +39,13 @@
                    naslovne strane (najviše 3; ako nijedna nije označena,
                    prikazuju se prve tri ponude)
 
+     rucno       – (nije obavezno) true = cenu i datum menjaš samo ti
+
+   AUTOMATSKE CENE: "datum" i "cena" se osvežavaju sami iz notesa sa letovima
+   (najjeftiniji let + tvoj dodatak za smeštaj i zaradu). Novogodišnje ponude,
+   autobuske i one sa rucno: true se ne diraju. Broj noćenja se nikad ne menja.
+   Kad se promeni cena ili datum, "staraCena" se briše.
+
    KADA UBACIŠ PRAVE PONUDE: obriši primere ili im stavi primer: false
    i promeni sve podatke. Ako nijedna ponuda nije primer, obaveštenje o
    primerima iznad kartica automatski nestaje.
@@ -51,59 +58,6 @@ window.KATEGORIJE = {
 };
 
 window.PONUDE = [
-  {
-    id: "temisvar-nova-godina",
-    destinacija: "Temišvar",
-    drzava: "Rumunija",
-    kategorija: "novagodina",
-    slika: "images/temisvar.jpg",
-    datum: "30. dec 2026 – 2. jan 2027.",
-    trajanje: "3 noćenja",
-    cena: 150,
-    opis: "Doček Nove godine u Temišvaru — barokni trgovi i praznična atmosfera, autobusom FlixBus iz Beograda.",
-    detalji: "Tri noćenja u Temišvaru za doček Nove godine. U cenu su uključeni povratni prevoz autobusom FlixBus iz Beograda i smeštaj. Pošalji upit i javićemo ti sve detalje o prevozu i smeštaju.",
-    ukljuceno: ["Povratna autobuska karta FlixBus", "Smeštaj 3 noćenja"],
-    prevoz: "autobus",
-    prevoznik: "FlixBus",
-    novo: true,
-    izdvojeno: true,
-    primer: false
-  },
-  {
-    id: "bukurest-nova-godina",
-    destinacija: "Bukurešt",
-    drzava: "Rumunija",
-    kategorija: "novagodina",
-    slika: "images/bukurest.jpg",
-    datum: "30. dec 2026 – 2. jan 2027.",
-    trajanje: "3 noćenja",
-    cena: 310,
-    opis: "Doček Nove godine u Bukureštu — Palata parlamenta, stari grad i praznična atmosfera, let sa Air Serbia i doručak.",
-    detalji: "Tri noćenja u Bukureštu za doček Nove godine. U cenu su uključeni povratni let sa Air Serbia, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta Air Serbia", "Smeštaj 3 noćenja", "Doručak"],
-    avioKompanija: "Air Serbia",
-    dorucak: true,
-    novo: true,
-    izdvojeno: true,
-    primer: false
-  },
-  {
-    id: "sofija-nova-godina",
-    destinacija: "Sofija",
-    drzava: "Bugarska",
-    kategorija: "novagodina",
-    slika: "images/sofija.jpg",
-    datum: "30. dec 2026 – 2. jan 2027.",
-    trajanje: "3 noćenja",
-    cena: 320,
-    opis: "Doček Nove godine u Sofiji — katedrala Aleksandra Nevskog, planina Vitoša nadomak grada i let sa Air Serbia.",
-    detalji: "Tri noćenja u Sofiji za doček Nove godine. U cenu su uključeni povratni let sa Air Serbia i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta Air Serbia", "Smeštaj 3 noćenja"],
-    avioKompanija: "Air Serbia",
-    novo: true,
-    izdvojeno: true,
-    primer: false
-  },
   {
     id: "stokholm-januar",
     destinacija: "Stokholm",
@@ -251,7 +205,7 @@ window.PONUDE = [
     trajanje: "2 noćenja",
     cena: 245,
     staraCena: 300,
-    opis: "Ajfelova kula, Luvr i šetnja Senom — Pariz u decembru.",
+    opis: "Ajfelova kula, Luvr i šetnja Senom — grad svetlosti za kratak odmor.",
     detalji: "Dva noćenja u Parizu. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
     ukljuceno: ["Povratna avio karta", "Smeštaj 2 noćenja"],
     primer: false

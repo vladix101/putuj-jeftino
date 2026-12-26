@@ -391,9 +391,11 @@ window.DESTINACIJE = {
     slika: "images/temisvar.jpg",
     u: "u Temišvar",
     lokativ: "u Temišvaru",
+    prevoz: "autobus",
+    prevoznik: "FlixBus",
     uvod: [
       "Temišvar je jedan od najlepših gradova Rumunije, sa baroknim trgovima, parkovima i kanalom Begej koji teče kroz centar. Bio je Evropska prestonica kulture 2023. godine, a poznat je i kao prvi grad u Evropi sa električnom uličnom rasvetom.",
-      "Zbog blizine Beogradu, Temišvar je savršen za jeftina putovanja za Novu godinu: bez aerodroma i čekanja, autobusom stižeš za nekoliko sati, a centar grada je za praznike posebno lep."
+      "Zbog blizine Beogradu, Temišvar je savršen za jeftina putovanja i kratak odmor: bez aerodroma, autobusom stižeš za nekoliko sati."
     ],
     znamenitosti: [
       { naziv: "Trg Pobede", opis: "Glavni gradski trg, sa zgradom Opere na jednom kraju i Pravoslavnom mitropolijskom katedralom na drugom. Za praznike je ukrašen svetlima." },
@@ -424,7 +426,7 @@ window.DESTINACIJE = {
     lokativ: "u Bukureštu",
     uvod: [
       "Bukurešt je rumunska prestonica velikih bulevara, elegantnih zgrada iz 19. veka i živog starog grada punog restorana i kafića. Zbog arhitekture su ga nekada zvali „mali Pariz“.",
-      "Za doček Nove godine Bukurešt je praznično ukrašen, a uz let sa Air Serbia iz Beograda i doručak, ovo je jedno od najudobnijih jeftinih putovanja za praznike."
+      "Uz direktan let iz Beograda, Bukurešt je odličan izbor za produženi vikend i jeftino putovanje."
     ],
     znamenitosti: [
       { naziv: "Palata parlamenta", opis: "Jedna od najvećih administrativnih zgrada na svetu. Unutrašnjost se obilazi uz vodiča, a termin je najbolje rezervisati unapred." },
@@ -454,7 +456,7 @@ window.DESTINACIJE = {
     lokativ: "u Sofiji",
     uvod: [
       "Sofija je bugarska prestonica u podnožju planine Vitoše, grad zlatnih kupola, antičkih ostataka usred centra i širokih bulevara. Iako je blizu, mnogima je i dalje neotkrivena — a ima mnogo toga da ponudi za nekoliko dana.",
-      "Za doček Nove godine Sofija je praznično ukrašena, a uz kratak let sa Air Serbia iz Beograda ovo je jedno od najjednostavnijih jeftinih putovanja za praznike."
+      "Uz kratak direktan let iz Beograda, Sofija je odličan izbor za produženi vikend i jeftino putovanje."
     ],
     znamenitosti: [
       { naziv: "Katedrala Aleksandra Nevskog", opis: "Simbol Sofije, velika pravoslavna katedrala sa zlatnim kupolama, jedna od najvećih na Balkanu." },

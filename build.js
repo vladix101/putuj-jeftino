@@ -207,8 +207,10 @@ function stranica(d, sveDest) {
   var jeNovo = d.ponude.some(function (p) { return p.novo; });
   var avio = imaPonudu ? (prva.avioKompanija || '') : '';
   // Prevoz: avion (podrazumevano) ili autobus (prevoz: "autobus" u ponude.js)
-  var autobus = imaPonudu && prva.prevoz === 'autobus';
-  var prevoznik = autobus ? (prva.prevoznik || '') : avio;
+  // Kad nema ponude, prevoz se čita iz destinacije.js
+  var izvorPrevoza = imaPonudu ? prva : t;
+  var autobus = izvorPrevoza.prevoz === 'autobus';
+  var prevoznik = autobus ? (izvorPrevoza.prevoznik || '') : avio;
   var prevozRec = autobus ? 'prevoz' : 'let';
   var odStanice = autobus ? 'od autobuske stanice' : 'od aerodroma';
 
@@ -533,7 +535,7 @@ function sitemap(dest) {
 }
 
 /* ---------- Kopiranje fajlova ---------- */
-var NE_OBJAVLJUJ = ['build.js', 'destinacije.js', 'termini.js'];
+var NE_OBJAVLJUJ = ['build.js', 'destinacije.js', 'termini.js', 'cene.js'];
 var EKSTENZIJE = ['.html', '.css', '.js', '.txt', '.svg', '.png', '.ico', '.webmanifest'];
 
 function kopirajFolder(izvor, cilj) {

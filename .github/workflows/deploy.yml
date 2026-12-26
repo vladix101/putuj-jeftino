@@ -4,9 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dozvoli_skok:
+        description: "Objavi i promene cena veće od 20%"
+        type: boolean
+        default: false
   schedule:
     # Svakih sat vremena proverava da li je notes sa letovima na Drive-u izmenjen.
-    # Ako jeste: osvežava termine na sajtu, objavljuje sajt i šalje mejl sa cenama.
+    # Ako jeste: osvežava termine i cene na sajtu, objavljuje sajt i šalje mejl sa cenama.
     - cron: "17 * * * *"
 
 permissions:
@@ -28,6 +33,9 @@ jobs:
       - name: Preuzmi notes sa letovima i proveri izmenu
         id: notes
         continue-on-error: true
+        env:
+          DODACI: ${{ secrets.DODACI }}
+          DOZVOLI_SKOK: ${{ inputs.dozvoli_skok }}
         run: |
           node termini.js
           if git diff --quiet -- _letovi/notes.sha256; then
@@ -37,23 +45,28 @@ jobs:
             echo "izmenjen=da" >> "$GITHUB_OUTPUT"
             echo "Notes je izmenjen."
           fi
+          if git diff --quiet -- _letovi ponude.js; then
+            echo "promena=ne" >> "$GITHUB_OUTPUT"
+          else
+            echo "promena=da" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Sačuvaj nove termine u repou
-        if: steps.notes.outputs.izmenjen == 'da'
+      - name: Sačuvaj nove termine i cene u repou
+        if: steps.notes.outputs.promena == 'da'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _letovi/termini.json _letovi/notes.sha256
-          git commit -m "Osveženi termini letova iz notesa"
+          git add _letovi/termini.json _letovi/notes.sha256 ponude.js
+          git commit -m "Osveženi termini i cene iz notesa"
           git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Napravi sajt (stranice destinacija i sitemap)
-        if: github.event_name != 'schedule' || steps.notes.outputs.izmenjen == 'da'
+        if: github.event_name != 'schedule' || steps.notes.outputs.promena == 'da'
         run: node build.js
 
       - name: Objavi na Cloudflare Pages
-        if: github.event_name != 'schedule' || steps.notes.outputs.izmenjen == 'da'
+        if: github.event_name != 'schedule' || steps.notes.outputs.promena == 'da'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

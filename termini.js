@@ -4,6 +4,10 @@
  *                                     sam notes se ne čuva u repou jer ima cene)
  *   _letovi/termini.json             (samo datumi, koriste se na sajtu)
  *   _letovi/izvestaj.html            (datumi + cene, šalju se mejlom)
+ *   ponude.js                        (nove cene i datumi ponuda, vidi cene.js)
+ *
+ * Kada notes nema nijedan let (npr. računar nije imao internet), termini i cene
+ * na sajtu ostaju kakvi jesu, a u mejl ide upozorenje.
  *
  * Pokretanje:  node termini.js            (preuzme notes sa Drive-a)
  *              node termini.js fajl.txt   (koristi lokalni fajl)
@@ -20,6 +24,7 @@ var DRIVE_URL = 'https://drive.google.com/uc?export=download&id=' + DRIVE_ID;
 global.window = {};
 require(path.join(KOREN, 'ponude.js'));
 var PONUDE = window.PONUDE;
+var CENE = require('./cene.js');
 
 function slug(s) {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -65,7 +70,8 @@ function parsiraj(tekst) {
     if (/^UKUPNO TOP/.test(red)) { trenutna = null; return; }
 
     var naslov = red.match(/^([A-ZČĆŽŠĐ ]+?)\s+—/);
-    if (naslov && poNazivu[naslov[1].trim()]) {
+    if (naslov && !poNazivu[naslov[1].trim()]) { trenutna = null; return; } // grad koji više nema ponudu
+    if (naslov) {
       trenutna = poNazivu[naslov[1].trim()];
       rezultat.destinacije[trenutna] = rezultat.destinacije[trenutna] || { naziv: naslov[1].trim(), letovi: [] };
       return;
@@ -94,7 +100,26 @@ function lepDatum(d, vreme) {
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-function izvestaj(r) {
+function odeljakCene(c) {
+  if (!c) return '';
+  var html = '';
+  function lista(naslov, boja, stavke) {
+    if (stavke.length) html += '<p style="font-size:13px;color:' + boja + '"><b>' + naslov + '</b><br>' + stavke.map(esc).join('<br>') + '</p>';
+  }
+  lista('Promenjeno na sajtu:', '#15803d', c.promene.map(function (x) {
+    return x.naziv + ': ' + x.staro.cena + ' € → ' + x.novo.cena + ' € (' + x.staro.datum + ' → ' + x.novo.datum + ')';
+  }));
+  lista('Nije promenjeno, proveri:', '#b45309', c.upozorenja);
+  if (Object.keys(c.predlog).length) {
+    html += '<p style="font-size:13px"><b>Dodaci koji nedostaju</b> (današnja cena na sajtu minus cena leta). ' +
+      'Dok ih ne upišeš, cene ovih ponuda se ne menjaju. Ispravi brojeve po potrebi i upiši ih na GitHub-u: ' +
+      'Settings → Secrets and variables → Actions, tajna DODACI. Zadrži i ranije upisane dodatke.</p>' +
+      '<pre style="font-size:13px;background:#f5f5f5;padding:10px">' + esc(JSON.stringify(c.predlog, null, 2)) + '</pre>';
+  }
+  return html;
+}
+
+function izvestaj(r, cene) {
   var th = 'style="text-align:left;padding:6px 10px;border-bottom:2px solid #ddd;font-size:13px"';
   var td = 'style="padding:6px 10px;border-bottom:1px solid #eee;font-size:13px"';
   var html = '<div style="font-family:Arial,sans-serif;color:#222;max-width:760px">' +
@@ -102,7 +127,7 @@ function izvestaj(r) {
     '<p style="margin:0 0 16px;color:#666;font-size:13px">' +
     (r.generisano ? 'Notes generisan: ' + esc(r.generisano) + '. ' : '') +
     (r.period ? 'Period polaska: ' + esc(r.period) + '. ' : '') +
-    'Cene su za 1 odraslu osobu, povratno. Na sajtu se prikazuju samo datumi.</p>';
+    'Cene su za 1 odraslu osobu, povratno. Na sajtu se cena samog leta ne prikazuje.</p>' + odeljakCene(cene);
 
   PONUDE.forEach(function (p) {
     var s = slug(p.destinacija), d = r.destinacije[s];
@@ -122,8 +147,10 @@ function izvestaj(r) {
   return html + '</div>';
 }
 
-function terminiZaSajt(r) {
+// Ako provera neke aviokompanije nije uspela, za destinacije bez letova ostaju prethodni termini
+function terminiZaSajt(r, prethodni) {
   var out = {};
+  var zadrzi = CENE.skenerNijeUspeo(r);
   Object.keys(r.destinacije).forEach(function (s) {
     var vidjeno = {};
     out[s] = r.destinacije[s].letovi.filter(function (x) {
@@ -132,6 +159,7 @@ function terminiZaSajt(r) {
       return (vidjeno[k] = true);
     }).map(function (x) { return { polazak: x.polazak, povratak: x.povratak, noci: x.noci }; });
     // Redosled je od najjeftinijeg; sajt (build.js) izbacuje termin iz ponude i prikazuje 5 najjeftinijih po datumu.
+    if (!out[s].length && zadrzi && prethodni && prethodni[s]) out[s] = prethodni[s];
   });
   return out;
 }
@@ -145,11 +173,32 @@ async function main() {
   var ukupno = Object.keys(r.destinacije).reduce(function (n, s) { return n + r.destinacije[s].letovi.length; }, 0);
   if (!Object.keys(r.destinacije).length) throw new Error('U notesu nije pronađena nijedna destinacija');
 
+  var danas = new Date().toISOString().slice(0, 10);
+  var terminiFajl = path.join(FOLDER, 'termini.json');
+  var cene;
+
   fs.mkdirSync(FOLDER, { recursive: true });
+  if (!ukupno) {
+    cene = { promene: [], predlog: {}, upozorenja: ['U notesu nema nijednog leta (verovatno računar nije imao internet). Termini i cene na sajtu su ostali isti.'] };
+  } else {
+    var prethodni = {};
+    try { prethodni = JSON.parse(fs.readFileSync(terminiFajl, 'utf8')).destinacije || {}; } catch (e) { /* prvi put */ }
+    var d = CENE.citajDodatke(process.env.DODACI);
+    cene = d.greska
+      ? { promene: [], predlog: {}, upozorenja: [d.greska] }
+      : CENE.izracunaj({ ponude: PONUDE, slug: slug, rezultat: r, dodaci: d.dodaci, danas: danas, dozvoliSkok: process.env.DOZVOLI_SKOK === 'true' });
+    if (cene.promene.length) {
+      var ponudeFajl = path.join(KOREN, 'ponude.js');
+      fs.writeFileSync(ponudeFajl, CENE.primeni(fs.readFileSync(ponudeFajl, 'utf8'), cene.promene));
+    }
+    fs.writeFileSync(terminiFajl, JSON.stringify({ generisano: r.generisano, period: r.period, destinacije: terminiZaSajt(r, prethodni) }, null, 2) + '\n');
+  }
+  // Otisak se čuva i kad je notes prazan, da se ista verzija ne bi obrađivala na svakih 10 minuta
   fs.writeFileSync(path.join(FOLDER, 'notes.sha256'), require('crypto').createHash('sha256').update(tekst).digest('hex') + '\n');
-  fs.writeFileSync(path.join(FOLDER, 'termini.json'), JSON.stringify({ generisano: r.generisano, period: r.period, destinacije: terminiZaSajt(r) }, null, 2) + '\n');
-  fs.writeFileSync(path.join(FOLDER, 'izvestaj.html'), izvestaj(r));
-  console.log('Notes obrađen: ' + Object.keys(r.destinacije).length + ' destinacija, ' + ukupno + ' letova.');
+  fs.writeFileSync(path.join(FOLDER, 'izvestaj.html'), izvestaj(r, cene));
+  console.log('Notes obrađen: ' + Object.keys(r.destinacije).length + ' destinacija, ' + ukupno + ' letova. Promenjenih ponuda: ' + cene.promene.length + '.');
 }
 
-main().catch(function (e) { console.error(e.message); process.exit(1); });
+if (require.main === module) main().catch(function (e) { console.error(e.message); process.exit(1); });
+
+module.exports = { parsiraj: parsiraj, terminiZaSajt: terminiZaSajt, izvestaj: izvestaj };
