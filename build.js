@@ -68,6 +68,13 @@ function datumIzTeksta(t) {
   return { od: iso(a), do: iso(b) };
 }
 
+// Ponuda kojoj je prošao dan polaska ne prikazuje se dok ne dobije nov datum (isto kao u script.js)
+var DANAS = new Date().toISOString().slice(0, 10);
+PONUDE = PONUDE.filter(function (p) {
+  var o = datumIzTeksta(p.datum);
+  return !o || o.od > DANAS;
+});
+
 function opsegDatuma(od, doo) {
   var a = od.split('-').map(Number), b = doo.split('-').map(Number);
   if (a[0] === b[0] && a[1] === b[1]) return a[2] + '–' + b[2] + '. ' + MESECI[b[1] - 1] + ' ' + b[0] + '.';

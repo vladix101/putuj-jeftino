@@ -46,6 +46,10 @@
    autobuske i one sa rucno: true se ne diraju. Broj noćenja se nikad ne menja.
    Kad se promeni cena ili datum, "staraCena" se briše.
 
+   ISTEKLE PONUDE: kad prođe dan polaska, ponuda se sama sakrije sa sajta i
+   vrati čim dobije nov datum. Nemoj da je brišeš odavde: program za letove
+   traži letove samo za gradove iz ovog spiska.
+
    KADA UBACIŠ PRAVE PONUDE: obriši primere ili im stavi primer: false
    i promeni sve podatke. Ako nijedna ponuda nije primer, obaveštenje o
    primerima iznad kartica automatski nestaje.

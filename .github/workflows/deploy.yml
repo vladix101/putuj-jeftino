@@ -13,6 +13,8 @@ on:
     # Svakih sat vremena proverava da li je notes sa letovima na Drive-u izmenjen.
     # Ako jeste: osvežava termine i cene na sajtu, objavljuje sajt i šalje mejl sa cenama.
     - cron: "17 * * * *"
+    # Jednom dnevno se sajt pravi iznova, da se sakriju ponude kojima je prošao datum.
+    - cron: "41 0 * * *"
 
 permissions:
   contents: write
@@ -62,11 +64,11 @@ jobs:
           git push origin HEAD:main
 
       - name: Napravi sajt (stranice destinacija i sitemap)
-        if: github.event_name != 'schedule' || steps.notes.outputs.promena == 'da'
+        if: github.event_name != 'schedule' || github.event.schedule == '41 0 * * *' || steps.notes.outputs.promena == 'da'
         run: node build.js
 
       - name: Objavi na Cloudflare Pages
-        if: github.event_name != 'schedule' || steps.notes.outputs.promena == 'da'
+        if: github.event_name != 'schedule' || github.event.schedule == '41 0 * * *' || steps.notes.outputs.promena == 'da'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

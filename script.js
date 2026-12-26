@@ -8,8 +8,32 @@
   'use strict';
 
   var CFG = window.PODESAVANJA || {};
-  var PONUDE = window.PONUDE || [];
+  var SVE_PONUDE = window.PONUDE || [];
   var KATEGORIJE = window.KATEGORIJE || {};
+  var MESECI = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
+
+  // "4–7. dec 2026." -> { od: "2026-12-04", do: "2026-12-07" } (isto kao u build.js)
+  function datumIzTeksta(t) {
+    var delovi = String(t || '').replace(/\.$/, '').split(/\s*[–-]\s*/);
+    if (delovi.length !== 2) return null;
+    function citaj(x) {
+      var m = x.trim().match(/^(\d{1,2})\.?(?:\s+([a-zčćžšđ]+))?(?:\s+(\d{4}))?\.?$/i);
+      return m ? { d: +m[1], m: m[2] ? MESECI.indexOf(m[2].toLowerCase().slice(0, 3)) + 1 : 0, g: m[3] ? +m[3] : 0 } : null;
+    }
+    var a = citaj(delovi[0]), b = citaj(delovi[1]);
+    if (!a || !b || !b.m || !b.g) return null;
+    if (!a.m) a.m = b.m;
+    if (!a.g) a.g = a.m > b.m ? b.g - 1 : b.g;
+    function iso(x) { return x.g + '-' + String(x.m).padStart(2, '0') + '-' + String(x.d).padStart(2, '0'); }
+    return { od: iso(a), do: iso(b) };
+  }
+
+  // Ponuda kojoj je prošao dan polaska ne prikazuje se dok ne dobije nov datum (isto kao u build.js)
+  var DANAS = new Date().toISOString().slice(0, 10);
+  var PONUDE = SVE_PONUDE.filter(function (p) {
+    var o = datumIzTeksta(p.datum);
+    return !o || o.od > DANAS;
+  });
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -205,7 +229,7 @@
     // Predlozi destinacija u kontakt formi
     var dl = $('#destinacije-lista');
     if (dl) {
-      dl.innerHTML = PONUDE.map(function (p) { return '<option value="' + esc(p.destinacija) + '">'; }).join('');
+      dl.innerHTML = SVE_PONUDE.map(function (p) { return '<option value="' + esc(p.destinacija) + '">'; }).join('');
     }
 
     napraviFiltere();
