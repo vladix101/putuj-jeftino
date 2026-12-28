@@ -102,11 +102,11 @@ window.PONUDE = [
     kategorija: "more",
     slika: "images/larnaka.jpg",
     datum: "6–11. dec 2026.",
-    trajanje: "5 noćenja",
+    trajanje: "4 noćenja",
     cena: 235,
     opis: "Grad na obali Kipra, sa šetalištem uz more i starim delom grada nadomak plaže.",
-    detalji: "Pet noćenja u Larnaki na Kipru. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta", "Smeštaj 5 noćenja"],
+    detalji: "Četiri noćenja u Larnaki na Kipru. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
+    ukljuceno: ["Povratna avio karta", "Smeštaj 4 noćenja"],
     primer: false
   },
   {
