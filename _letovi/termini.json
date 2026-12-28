@@ -1,5 +1,5 @@
 {
-  "generisano": "28.12.2026 12:20",
+  "generisano": "28.12.2026 12:37",
   "period": "29.12.2026 – 26.02.2027",
   "destinacije": {
     "stokholm": [
@@ -27,18 +27,23 @@
         "polazak": "2027-02-20",
         "povratak": "2027-02-23",
         "noci": 3
+      },
+      {
+        "polazak": "2027-01-23",
+        "povratak": "2027-01-26",
+        "noci": 3
       }
     ],
     "malme": [
       {
         "polazak": "2027-01-29",
-        "povratak": "2027-01-31",
-        "noci": 2
+        "povratak": "2027-02-01",
+        "noci": 3
       },
       {
         "polazak": "2027-01-29",
-        "povratak": "2027-02-01",
-        "noci": 3
+        "povratak": "2027-01-31",
+        "noci": 2
       },
       {
         "polazak": "2027-02-01",
@@ -54,6 +59,11 @@
         "polazak": "2027-02-22",
         "povratak": "2027-02-26",
         "noci": 4
+      },
+      {
+        "polazak": "2027-02-26",
+        "povratak": "2027-03-01",
+        "noci": 3
       }
     ],
     "larnaka": [
@@ -66,6 +76,31 @@
         "polazak": "2027-02-22",
         "povratak": "2027-02-26",
         "noci": 4
+      },
+      {
+        "polazak": "2027-01-18",
+        "povratak": "2027-01-22",
+        "noci": 4
+      },
+      {
+        "polazak": "2027-02-01",
+        "povratak": "2027-02-05",
+        "noci": 4
+      },
+      {
+        "polazak": "2027-01-25",
+        "povratak": "2027-01-29",
+        "noci": 4
+      },
+      {
+        "polazak": "2027-01-10",
+        "povratak": "2027-01-15",
+        "noci": 5
+      },
+      {
+        "polazak": "2027-01-06",
+        "povratak": "2027-01-11",
+        "noci": 5
       }
     ],
     "alikante": [
@@ -93,6 +128,11 @@
         "polazak": "2027-01-19",
         "povratak": "2027-01-23",
         "noci": 4
+      },
+      {
+        "polazak": "2027-01-30",
+        "povratak": "2027-02-02",
+        "noci": 3
       }
     ],
     "rim": [
@@ -120,6 +160,11 @@
         "polazak": "2027-01-20",
         "povratak": "2027-01-22",
         "noci": 2
+      },
+      {
+        "polazak": "2027-01-22",
+        "povratak": "2027-01-25",
+        "noci": 3
       }
     ],
     "milano": [
@@ -147,6 +192,21 @@
         "polazak": "2027-01-22",
         "povratak": "2027-01-24",
         "noci": 2
+      },
+      {
+        "polazak": "2027-01-24",
+        "povratak": "2027-01-27",
+        "noci": 3
+      },
+      {
+        "polazak": "2027-02-05",
+        "povratak": "2027-02-08",
+        "noci": 3
+      },
+      {
+        "polazak": "2027-01-15",
+        "povratak": "2027-01-18",
+        "noci": 3
       }
     ],
     "malta": [
@@ -255,6 +315,16 @@
         "polazak": "2027-02-01",
         "povratak": "2027-02-05",
         "noci": 4
+      },
+      {
+        "polazak": "2027-01-22",
+        "povratak": "2027-01-25",
+        "noci": 3
+      },
+      {
+        "polazak": "2027-01-29",
+        "povratak": "2027-02-01",
+        "noci": 3
       }
     ]
   }
