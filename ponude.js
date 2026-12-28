@@ -30,7 +30,7 @@
                    false = stvarna, aktivna ponuda
      dorucak     – true = na kartici se ističe oznaka "Doručak uključen"
      novo        – true = na ponudi se prikazuje oznaka "Novo"
-     avioKompanija – (nije obavezno) npr. "Air Serbia"; prikazuje se na
+     avioKompanija – (nije obavezno) npr. "Wizz Air"; prikazuje se na
                    kartici i na stranici destinacije
      prevoz      – (nije obavezno) "autobus" ako se ne putuje avionom;
                    tada stranica govori o autobusu umesto o letu
@@ -42,7 +42,7 @@
      rucno       – (nije obavezno) true = cenu i datum menjaš samo ti
 
    AUTOMATSKE CENE: "datum" i "cena" se osvežavaju sami iz notesa sa letovima
-   (najjeftiniji let + tvoj dodatak za smeštaj i zaradu). Novogodišnje ponude,
+   (najjeftiniji Wizz Air let + tvoj dodatak za smeštaj i zaradu). Novogodišnje ponude,
    autobuske i one sa rucno: true se ne diraju. Broj noćenja se nikad ne menja.
    Kad se promeni cena ili datum, "staraCena" se briše.
 
@@ -71,10 +71,9 @@ window.PONUDE = [
     datum: "16–19. jan 2027.",
     trajanje: "3 noćenja",
     cena: 310,
-    opis: "Stari grad Gamla Stan, muzej Vasa i zimska bajka na vodi — let sa Air Serbia i hotel sa doručkom.",
-    detalji: "Tri noćenja u Stokholmu, u hotelu sa doručkom. U cenu su uključeni povratni let sa Air Serbia, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta Air Serbia", "Smeštaj u hotelu, 3 noćenja", "Doručak"],
-    avioKompanija: "Air Serbia",
+    opis: "Stari grad Gamla Stan, muzej Vasa i zimska bajka na vodi — let iz Beograda i hotel sa doručkom.",
+    detalji: "Tri noćenja u Stokholmu, u hotelu sa doručkom. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
+    ukljuceno: ["Povratna avio karta", "Smeštaj u hotelu, 3 noćenja", "Doručak"],
     dorucak: true,
     novo: true,
     primer: false
@@ -91,23 +90,6 @@ window.PONUDE = [
     opis: "Neboder Turning Torso, šarmantni stari trgovi i Kopenhagen nadomak grada — hotel sa doručkom.",
     detalji: "Tri noćenja u Malmeu, u hotelu sa doručkom. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
     ukljuceno: ["Povratna avio karta", "Smeštaj u hotelu, 3 noćenja", "Doručak"],
-    dorucak: true,
-    novo: true,
-    primer: false
-  },
-  {
-    id: "atina-januar",
-    destinacija: "Atina",
-    drzava: "Grčka",
-    kategorija: "grad",
-    slika: "images/atina.jpg",
-    datum: "11–14. jan 2027.",
-    trajanje: "3 noćenja",
-    cena: 265,
-    opis: "Akropolj, Plaka i grčka kuhinja usred zime — let sa Air Serbia i hotel sa doručkom.",
-    detalji: "Tri noćenja u Atini, u hotelu sa doručkom. U cenu su uključeni povratni let sa Air Serbia, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta Air Serbia", "Smeštaj u hotelu, 3 noćenja", "Doručak"],
-    avioKompanija: "Air Serbia",
     dorucak: true,
     novo: true,
     primer: false
@@ -183,20 +165,6 @@ window.PONUDE = [
     detalji: "Pet noćenja na Malti. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
     ukljuceno: ["Povratna avio karta", "Smeštaj 5 noćenja", "Doručak"],
     dorucak: true,
-    primer: false
-  },
-  {
-    id: "madrid-decembar",
-    destinacija: "Madrid",
-    drzava: "Španija",
-    kategorija: "grad",
-    slika: "images/madrid.webp",
-    datum: "16–18. dec 2026.",
-    trajanje: "2 noćenja",
-    cena: 230,
-    opis: "Gran Via, muzej Prado i park Retiro — španska prestonica puna života.",
-    detalji: "Dva noćenja u Madridu. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
-    ukljuceno: ["Povratna avio karta", "Smeštaj 2 noćenja"],
     primer: false
   },
   {

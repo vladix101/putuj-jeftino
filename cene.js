@@ -1,7 +1,7 @@
 /*
  * Automatsko osvežavanje cena i datuma u ponude.js (poziva ga termini.js).
  *
- *   cena na sajtu = najjeftiniji let iz notesa + fiksni dodatak, zaokruženo na 5 €
+ *   cena na sajtu = najjeftiniji Wizz Air let iz notesa + fiksni dodatak, zaokruženo na 5 €
  *
  * Dodaci (smeštaj + zarada) su u GitHub tajni DODACI, npr. {"rim": 150, "milano": 160}.
  * Repo je javan: dodatke i cene letova ne upisuj ovde i ne ispisuj ih u log.
@@ -33,7 +33,7 @@ function jeRucna(p) {
 }
 
 function skenerNijeUspeo(r) {
-  return r.upozorenja.some(function (u) { return /^(Wizz Air|Air Serbia) nije uspeo/i.test(u); });
+  return r.upozorenja.some(function (u) { return /^Wizz Air nije uspeo/i.test(u); });
 }
 
 function citajDodatke(tekst) {
@@ -57,7 +57,7 @@ function izracunaj(o) {
   var g = (r.generisano || '').match(/^(\d\d)\.(\d\d)\.(\d{4})/);
 
   if (skenerNijeUspeo(r)) {
-    ishod.upozorenja.push('Provera letova nije uspela za bar jednu aviokompaniju, pa cene nisu menjane.');
+    ishod.upozorenja.push('Provera Wizz Air letova nije uspela, pa cene nisu menjane.');
     return ishod;
   }
   if (!g || pomeri(g[3] + '-' + g[2] + '-' + g[1], NOTES_VAZI_DANA) < o.danas) {

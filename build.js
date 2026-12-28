@@ -560,7 +560,7 @@ function napraviSajt() {
 
   fs.readdirSync(KOREN, { withFileTypes: true }).forEach(function (f) {
     if (!f.isFile() || NE_OBJAVLJUJ.indexOf(f.name) !== -1) return;
-    if (f.name === '_headers' || EKSTENZIJE.indexOf(path.extname(f.name)) !== -1) {
+    if (f.name === '_headers' || f.name === '_redirects' || EKSTENZIJE.indexOf(path.extname(f.name)) !== -1) {
       fs.copyFileSync(path.join(KOREN, f.name), path.join(IZLAZ, f.name));
     }
   });

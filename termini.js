@@ -78,7 +78,7 @@ function parsiraj(tekst) {
     }
     if (!trenutna) return;
     var l = red.match(/^\d+\.\s*([\d.,]+)\s*EUR\s*\|\s*(\d+)\s*noć\.[^|]*\|\s*([^|]+?)\s*\|\s*([A-Z]{3}-[A-Z]{3})\s*\|\s*\S+\s+(\d\d\.\d\d\.\d{4})\s+(\d\d:\d\d)\s*->\s*\S+\s+(\d\d\.\d\d\.\d{4})\s+(\d\d:\d\d)\s*(?:\|\s*(.+))?$/);
-    if (!l) return;
+    if (!l || !/^wizz air$/i.test(l[3])) return; // sajt koristi samo Wizz Air letove
     rezultat.destinacije[trenutna].letovi.push({
       cena: parseFloat(l[1].replace(',', '.')),
       noci: parseInt(l[2], 10),

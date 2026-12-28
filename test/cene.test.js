@@ -111,3 +111,9 @@ test('letovi za grad bez ponude ne pripisuju se prethodnom gradu', function () {
   var r = T.parsiraj(ZAGLAVLJE + 'RIM — 3 noćenja\n' + red + 'NEPOZNAT GRAD — 3 noćenja\n' + red);
   assert.equal(r.destinacije.rim.letovi.length, 1);
 });
+test('Air Serbia letovi iz notesa se preskaču', function () {
+  var T = require('../termini.js');
+  var red = function (a) { return ' 1. 40.00 EUR | 3 noć. (+1) | ' + a + ' | BEG-XXX | pet 15.01.2027 06:00 -> pon 18.01.2027 09:00 | napomena\n'; };
+  var r = T.parsiraj(ZAGLAVLJE + 'RIM — 3 noćenja\n' + red('Air Serbia') + red('Wizz Air'));
+  assert.deepEqual(r.destinacije.rim.letovi.map(function (x) { return x.aviokompanija; }), ['Wizz Air']);
+});

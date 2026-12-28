@@ -175,35 +175,6 @@ window.DESTINACIJE = {
     ]
   },
 
-  madrid: {
-    iata: "MAD",
-    naziv: "Madrid",
-    drzava: "Španija",
-    slika: "images/madrid.webp",
-    u: "u Madrid",
-    lokativ: "u Madridu",
-    uvod: [
-      "Madrid je španska prestonica puna energije — sa svetski poznatim muzejima, velikim parkovima, širokim bulevarima i ulicama koje ne spavaju. Ovde se dan završava kasno, a večera počinje kada se kod nas već sprema za spavanje.",
-      "Za ljubitelje umetnosti, dobre hrane i gradskog života, Madrid je jedno od najboljih jeftinih putovanja u Evropi."
-    ],
-    znamenitosti: [
-      { naziv: "Muzej Prado", opis: "Jedan od najvažnijih muzeja na svetu, sa delima Velaskeza, Goje i El Greka. U određenim večernjim terminima ulaz je besplatan — proveri na sajtu muzeja." },
-      { naziv: "Muzej Reina Sofija", opis: "Muzej moderne umetnosti u kome se nalazi Pikasova „Gernika“." },
-      { naziv: "Kraljevska palata", opis: "Ogromna palata španske kraljevske porodice, sa raskošnim salama i vrtovima." },
-      { naziv: "Plaza Major i Puerta del Sol", opis: "Dva najpoznatija trga u centru. Na Puerta del Sol nalazi se ploča „kilometar nula“ od koje se mere svi putevi u Španiji." },
-      { naziv: "Park Retiro", opis: "Veliki park sa jezerom i čamcima i staklenom Kristalnom palatom." },
-      { naziv: "Pijaca San Migel", opis: "Natkrivena pijaca sa tapasima i lokalnim specijalitetima, odmah pored trga Plaza Major." }
-    ],
-    transfer: [
-      "Aerodrom Barahas povezan je sa centrom linijom metroa 8, aerodromskim autobusom i prigradskim vozom. Taksi je takođe dostupan.",
-      "U PDF vodiču dobijaš uputstvo za tvoj hotel: koju liniju da uzmeš, gde da presedneš i kako da se vratiš na aerodrom na dan polaska."
-    ],
-    saveti: [
-      "Probaj čuroze sa toplom čokoladom — madridski klasik.",
-      "Večera u Španiji počinje kasno, uglavnom posle 21 čas.",
-      "Metro je brz i jednostavan za snalaženje po celom gradu."
-    ]
-  },
 
   pariz: {
     iata: "PAR",
@@ -304,7 +275,7 @@ window.DESTINACIJE = {
     lokativ: "u Stokholmu",
     uvod: [
       "Stokholm je švedska prestonica izgrađena na četrnaest ostrva, gde se srednjovekovne ulice starog grada prepliću sa modernim dizajnom, muzejima i vodom na svakom koraku. Zimi grad dobija posebnu atmosferu — svetla u izlozima, tople kafeterije i šetnje uz zaleđene obale.",
-      "Uz let sa Air Serbia iz Beograda i hotel sa doručkom, ovo je jedno od retkih jeftinih putovanja na sever Evrope koje je i jednostavno i udobno."
+      "Uz let iz Beograda i hotel sa doručkom, ovo je jedno od retkih jeftinih putovanja na sever Evrope koje je i jednostavno i udobno."
     ],
     znamenitosti: [
       { naziv: "Gamla Stan", opis: "Stari grad na ostrvu, sa uskim kaldrmisanim ulicama, šarenim fasadama i trgom Stortorget. Najlepši deo Stokholma za lutanje." },
@@ -315,7 +286,7 @@ window.DESTINACIJE = {
       { naziv: "Umetnost u metrou", opis: "Mnoge stanice stokholmskog metroa ukrašene su slikama i skulpturama, pa se vožnja metroom pretvara u obilazak galerije." }
     ],
     transfer: [
-      "Glavni aerodrom Arlanda nalazi se severno od grada. Do Centralne stanice vozi brzi voz Arlanda ekspres, a postoje i prigradski voz i aerodromski autobusi.",
+      "Wizz Air iz Beograda sleće na aerodrom Skavsta, oko 100 km južno od Stokholma. Do centra voze aerodromski autobusi, a vožnja traje oko sat i po.",
       "U PDF vodiču dobijaš uputstvo za tvoj hotel: koji prevoz da uzmeš, gde da siđeš i kako da se vratiš na aerodrom na dan polaska."
     ],
     saveti: [
@@ -355,35 +326,6 @@ window.DESTINACIJE = {
     ]
   },
 
-  atina: {
-    iata: "ATH",
-    naziv: "Atina",
-    drzava: "Grčka",
-    slika: "images/atina.jpg",
-    u: "u Atinu",
-    lokativ: "u Atini",
-    uvod: [
-      "Atina je jedan od najstarijih gradova na svetu, gde se iznad modernog grada uzdiže Akropolj sa Partenonom. Antički hramovi, živahni kvartovi, pijace i taverne čine je savršenom za nekoliko dana punih istorije i dobre hrane.",
-      "U januaru je Atina mirnija nego leti, bez gužvi na znamenitostima i sa blagim zimskim danima. Uz let sa Air Serbia iz Beograda i hotel sa doručkom, ovo je odlično jeftino putovanje za početak godine."
-    ],
-    znamenitosti: [
-      { naziv: "Akropolj i Partenon", opis: "Najpoznatiji simbol antičke Grčke, na steni iznad grada. Najbolje je otići rano ujutru, pre gužve." },
-      { naziv: "Muzej Akropolja", opis: "Moderan muzej u podnožju Akropolja, sa originalnim skulpturama i staklenim podom kroz koji se vide ostaci starog grada." },
-      { naziv: "Plaka i Anafiotika", opis: "Najstariji kvart Atine, sa uskim ulicama, tavernama i belim kućicama u Anafiotici, koje podsećaju na ostrva." },
-      { naziv: "Antička agora", opis: "Centar javnog života stare Atine, sa jednim od najbolje očuvanih grčkih hramova — Hefestovim hramom." },
-      { naziv: "Trg Sintagma", opis: "Glavni trg ispred Parlamenta, gde se održava smena počasne garde u tradicionalnim uniformama." },
-      { naziv: "Brdo Likavitos", opis: "Najviša tačka u centru grada, sa koje se pruža pogled na celu Atinu i Akropolj — najlepše pred zalazak sunca." }
-    ],
-    transfer: [
-      "Aerodrom Atina povezan je sa centrom linijom metroa koja vozi do trga Sintagma, a postoje i ekspresni autobusi i taksi.",
-      "U PDF vodiču dobijaš uputstvo za tvoj hotel: koji prevoz da uzmeš, gde da siđeš i kako da se vratiš na aerodrom na dan polaska."
-    ],
-    saveti: [
-      "Ponesi udobnu obuću — staze na Akropolju su od glatkog kamena i mogu biti klizave.",
-      "Valuta je evro, pa ne moraš da menjaš novac.",
-      "Probaj suvlaki, đros i grčku salatu u nekoj od taverni u Plaki."
-    ]
-  },
 
   temisvar: {
     naziv: "Temišvar",
