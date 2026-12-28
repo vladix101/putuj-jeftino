@@ -18,6 +18,7 @@
 
 var fs = require('fs');
 var path = require('path');
+var crypto = require('crypto');
 var vm = require('vm');
 
 var KOREN = __dirname;
@@ -158,6 +159,16 @@ function napraviDestinacije() {
     d.popust = najjeftinija ? popust(najjeftinija) : 0;
     d.staraCena = d.popust ? najjeftinija.staraCena : null;
     return d;
+  });
+}
+
+/* ---------- Verzija u adresi JS i CSS fajlova ----------
+   Cloudflare i browser satima čuvaju stare .js i .css fajlove. Zato adresa dobija
+   oznaku sadržaja (ponude.js?v=...), pa se nova cena vidi čim se sajt objavi. */
+function saVerzijom(html) {
+  return html.replace(/(<(?:script src|link rel="stylesheet" href)=")(\/?)([\w-]+\.(?:js|css))"/g, function (_, pre, kosa, ime) {
+    var v = crypto.createHash('sha256').update(fs.readFileSync(path.join(KOREN, ime))).digest('hex').slice(0, 10);
+    return pre + kosa + ime + '?v=' + v + '"';
   });
 }
 
@@ -566,10 +577,10 @@ function napraviSajt() {
   });
   kopirajFolder(path.join(KOREN, 'images'), path.join(IZLAZ, 'images'));
 
-  fs.writeFileSync(path.join(IZLAZ, 'index.html'), ubaciListu(INDEX, dest));
+  fs.writeFileSync(path.join(IZLAZ, 'index.html'), saVerzijom(ubaciListu(INDEX, dest)));
   dest.forEach(function (d) {
     if (fs.existsSync(path.join(KOREN, d.slug + '.html'))) throw new Error('Fajl ' + d.slug + '.html već postoji u repou');
-    fs.writeFileSync(path.join(IZLAZ, d.slug + '.html'), stranica(d, dest));
+    fs.writeFileSync(path.join(IZLAZ, d.slug + '.html'), saVerzijom(stranica(d, dest)));
   });
   fs.writeFileSync(path.join(IZLAZ, 'sitemap.xml'), sitemap(dest));
 
