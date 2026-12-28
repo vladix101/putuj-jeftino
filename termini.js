@@ -108,7 +108,7 @@ function odeljakCene(c) {
     if (stavke.length) html += '<p style="font-size:13px;color:' + boja + '"><b>' + naslov + '</b><br>' + stavke.map(esc).join('<br>') + '</p>';
   }
   lista('Promenjeno na sajtu:', '#15803d', c.promene.map(function (x) {
-    return x.naziv + ': ' + x.staro.cena + ' € → ' + x.novo.cena + ' € (' + x.staro.datum + ' → ' + x.novo.datum + ', ' + x.novo.noci + ' noćenja)';
+    return x.naziv + ': ' + x.staro.cena + ' € → ' + x.novo.cena + ' € (' + x.staro.datum + ' → ' + x.novo.datum + ')';
   }));
   lista('Nije promenjeno, proveri:', '#b45309', c.upozorenja);
   if (Object.keys(c.predlog).length) {
