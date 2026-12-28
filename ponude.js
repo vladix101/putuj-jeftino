@@ -18,6 +18,9 @@
      slika       – putanja do slike (npr. "images/rim.webp")
      datum       – datum putovanja kao tekst (npr. "29. nov – 2. dec 2026.")
      trajanje    – npr. "4 noćenja"
+     nocenja     – željeni broj noćenja (samo broj). Automatika sme da izabere i
+                   jednu noć manje ili više i tada sama menja "trajanje" i
+                   tekst; ovaj broj ostaje isti (vidi AUTOMATSKE CENE)
      cena        – samo broj, u evrima (npr. 259)
      staraCena   – (nije obavezno) prethodna cena. Ako je bar 20 € veća od
                    nove cene, ponuda se prikazuje kao sniženje (precrtana
@@ -43,7 +46,8 @@
 
    AUTOMATSKE CENE: "datum" i "cena" se osvežavaju sami iz notesa sa letovima
    (najjeftiniji Wizz Air let + tvoj dodatak za smeštaj i zaradu). Novogodišnje ponude,
-   autobuske i one sa rucno: true se ne diraju. Broj noćenja se nikad ne menja.
+   autobuske i one sa rucno: true se ne diraju. Broj noćenja može da odstupa za 1
+   od polja "nocenja", a letovi skuplji od 150 € se ne koriste.
    Kad se promeni cena ili datum, "staraCena" se briše.
 
    ISTEKLE PONUDE: kad prođe dan polaska, ponuda se sama sakrije sa sajta i
@@ -70,6 +74,7 @@ window.PONUDE = [
     slika: "images/stokholm.jpg",
     datum: "16–19. jan 2027.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 310,
     opis: "Stari grad Gamla Stan, muzej Vasa i zimska bajka na vodi — let iz Beograda i hotel sa doručkom.",
     detalji: "Tri noćenja u Stokholmu, u hotelu sa doručkom. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -86,6 +91,7 @@ window.PONUDE = [
     slika: "images/malme.jpg",
     datum: "11–14. dec 2026.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 270,
     opis: "Neboder Turning Torso, šarmantni stari trgovi i Kopenhagen nadomak grada — hotel sa doručkom.",
     detalji: "Tri noćenja u Malmeu, u hotelu sa doručkom. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -102,6 +108,7 @@ window.PONUDE = [
     slika: "images/larnaka.jpg",
     datum: "6–11. dec 2026.",
     trajanje: "5 noćenja",
+    nocenja: 5,
     cena: 235,
     opis: "Grad na obali Kipra, sa šetalištem uz more i starim delom grada nadomak plaže.",
     detalji: "Pet noćenja u Larnaki na Kipru. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -116,6 +123,7 @@ window.PONUDE = [
     slika: "images/alikante.jpg",
     datum: "19–22. dec 2026.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 230,
     opis: "Španska obala, gradska plaža i tvrđava Santa Barbara koja se uzdiže iznad grada.",
     detalji: "Tri noćenja u Alikanteu. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -130,6 +138,7 @@ window.PONUDE = [
     slika: "images/rim.webp",
     datum: "15–18. jan 2027.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 240,
     staraCena: 270,
     opis: "Koloseum, Fontana di Trevi i Vatikan — večni grad, idealan za produženi vikend.",
@@ -145,6 +154,7 @@ window.PONUDE = [
     slika: "images/milano.webp",
     datum: "15–18. jan 2027.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 250,
     opis: "Katedrala Duomo, galerija Vitorio Emanuele i šoping — sa uključenim doručkom.",
     detalji: "Tri noćenja u Milanu. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -160,6 +170,7 @@ window.PONUDE = [
     slika: "images/malta.jpg",
     datum: "14–19. jan 2027.",
     trajanje: "5 noćenja",
+    nocenja: 5,
     cena: 260,
     opis: "Kamena Valeta, luke i zalivi Mediterana — ostrvo sa uključenim doručkom.",
     detalji: "Pet noćenja na Malti. U cenu su uključeni povratni let, smeštaj i doručak. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -175,6 +186,7 @@ window.PONUDE = [
     slika: "images/pariz.webp",
     datum: "7–9. dec 2026.",
     trajanje: "2 noćenja",
+    nocenja: 2,
     cena: 245,
     staraCena: 300,
     opis: "Ajfelova kula, Luvr i šetnja Senom — grad svetlosti za kratak odmor.",
@@ -190,6 +202,7 @@ window.PONUDE = [
     slika: "images/nica.webp",
     datum: "12–17. dec 2026.",
     trajanje: "5 noćenja",
+    nocenja: 5,
     cena: 270,
     opis: "Azurna obala, Promenada Engleza i stari grad — francuska rivijera.",
     detalji: "Pet noćenja u Nici. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",
@@ -204,6 +217,7 @@ window.PONUDE = [
     slika: "images/barselona.webp",
     datum: "14–17. dec 2026.",
     trajanje: "3 noćenja",
+    nocenja: 3,
     cena: 250,
     opis: "Gaudijeva Sagrada Familija, La Rambla i gotička četvrt — grad na moru.",
     detalji: "Tri noćenja u Barseloni. U cenu su uključeni povratni let i smeštaj. Pošalji upit i javićemo ti sve detalje o letu i smeštaju.",

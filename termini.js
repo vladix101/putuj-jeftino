@@ -79,6 +79,7 @@ function parsiraj(tekst) {
     if (!trenutna) return;
     var l = red.match(/^\d+\.\s*([\d.,]+)\s*EUR\s*\|\s*(\d+)\s*noć\.[^|]*\|\s*([^|]+?)\s*\|\s*([A-Z]{3}-[A-Z]{3})\s*\|\s*\S+\s+(\d\d\.\d\d\.\d{4})\s+(\d\d:\d\d)\s*->\s*\S+\s+(\d\d\.\d\d\.\d{4})\s+(\d\d:\d\d)\s*(?:\|\s*(.+))?$/);
     if (!l || !/^wizz air$/i.test(l[3])) return; // sajt koristi samo Wizz Air letove
+    if (parseFloat(l[1].replace(',', '.')) > CENE.NAJSKUPLJI_LET) return;
     rezultat.destinacije[trenutna].letovi.push({
       cena: parseFloat(l[1].replace(',', '.')),
       noci: parseInt(l[2], 10),
@@ -107,7 +108,7 @@ function odeljakCene(c) {
     if (stavke.length) html += '<p style="font-size:13px;color:' + boja + '"><b>' + naslov + '</b><br>' + stavke.map(esc).join('<br>') + '</p>';
   }
   lista('Promenjeno na sajtu:', '#15803d', c.promene.map(function (x) {
-    return x.naziv + ': ' + x.staro.cena + ' € → ' + x.novo.cena + ' € (' + x.staro.datum + ' → ' + x.novo.datum + ')';
+    return x.naziv + ': ' + x.staro.cena + ' € → ' + x.novo.cena + ' € (' + x.staro.datum + ' → ' + x.novo.datum + ', ' + x.novo.noci + ' noćenja)';
   }));
   lista('Nije promenjeno, proveri:', '#b45309', c.upozorenja);
   if (Object.keys(c.predlog).length) {

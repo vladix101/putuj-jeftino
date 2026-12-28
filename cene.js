@@ -8,6 +8,7 @@
  */
 'use strict';
 
+var NAJSKUPLJI_LET = 150;     // skuplji letovi (povratno, po osobi) se ne koriste ni za cenu ni za termine
 var NAJVECI_SKOK = 0.2;      // veća promena se ne objavljuje sama, već ide upozorenje u mejl
 var DANA_UNAPRED = 7;        // ne nudi se let koji poleće za manje od nedelju dana
 var NOTES_VAZI_DANA = 3;     // iz starijeg notesa se cene ne menjaju
@@ -31,6 +32,9 @@ function opsegDatuma(od, doo) {
 function jeRucna(p) {
   return !!(p.rucno || p.primer || p.prevoz === 'autobus' || p.kategorija === 'novagodina');
 }
+
+// Željeni broj noćenja ±1; za 2 i manje samo +1 (isto kao u programu koji pravi notes)
+function dozvoljenaNocenja(n) { return n <= 2 ? [n, n + 1] : [n - 1, n, n + 1]; }
 
 function skenerNijeUspeo(r) {
   return r.upozorenja.some(function (u) { return /^Wizz Air nije uspeo/i.test(u); });
@@ -68,14 +72,15 @@ function izracunaj(o) {
   o.ponude.forEach(function (p) {
     if (jeRucna(p)) return;
     var s = o.slug(p.destinacija);
-    var noci = parseInt(p.trajanje, 10);
+    var noci = p.nocenja || parseInt(p.trajanje, 10);
+    var dozvoljena = dozvoljenaNocenja(noci);
     var letovi = ((r.destinacije[s] || {}).letovi || []).filter(function (x) {
-      return x.cena > 0 && x.noci === noci && x.polazak >= pomeri(o.danas, DANA_UNAPRED) &&
+      return x.cena > 0 && x.cena <= NAJSKUPLJI_LET && dozvoljena.indexOf(x.noci) !== -1 && x.polazak >= pomeri(o.danas, DANA_UNAPRED) &&
         (!p.avioKompanija || x.aviokompanija.toLowerCase() === p.avioKompanija.toLowerCase());
     }).sort(function (a, b) { return a.cena - b.cena || (a.polazak < b.polazak ? -1 : 1); });
 
     if (!letovi.length) {
-      ishod.upozorenja.push(p.destinacija + ': u notesu nema odgovarajućeg leta (' + p.trajanje +
+      ishod.upozorenja.push(p.destinacija + ': u notesu nema odgovarajućeg leta do ' + NAJSKUPLJI_LET + ' € (' + dozvoljena[0] + '–' + dozvoljena[dozvoljena.length - 1] + ' noćenja' +
         (p.avioKompanija ? ', ' + p.avioKompanija : '') + '), ostaje ' + p.cena + ' €, ' + p.datum);
       return;
     }
@@ -88,10 +93,11 @@ function izracunaj(o) {
 
     function cenaZa(x) { return Math.round((x.cena + dodatak) / 5) * 5; }
     var nova = cenaZa(letovi[0]);
-    // Ako je termin sa sajta i dalje jednako povoljan, ne menja se bez potrebe
-    var let_ = letovi.filter(function (x) {
-      return cenaZa(x) === nova && opsegDatuma(x.polazak, x.povratak) === p.datum;
-    })[0] || letovi[0];
+    // Među letovima koji daju istu cenu na sajtu: prvo termin koji je već na sajtu
+    // (da se ne menja bez potrebe), pa željeni broj noćenja, pa najjeftiniji
+    var isti = letovi.filter(function (x) { return cenaZa(x) === nova; });
+    var let_ = isti.filter(function (x) { return opsegDatuma(x.polazak, x.povratak) === p.datum; })[0] ||
+      isti.filter(function (x) { return x.noci === noci; })[0] || isti[0];
     var datum = opsegDatuma(let_.polazak, let_.povratak);
     if (nova === p.cena && datum === p.datum) return;
 
@@ -102,13 +108,15 @@ function izracunaj(o) {
     }
     ishod.promene.push({
       id: p.id, naziv: p.destinacija,
-      staro: { cena: p.cena, datum: p.datum }, novo: { cena: nova, datum: datum }
+      staro: { cena: p.cena, datum: p.datum }, novo: { cena: nova, datum: datum, noci: let_.noci }
     });
   });
   return ishod;
 }
 
-// Menja samo datum i cenu u bloku te ponude (i briše staraCena, jer se odnosila na prethodni termin)
+var BROJEVI = { 1: 'Jedno', 2: 'Dva', 3: 'Tri', 4: 'Četiri', 5: 'Pet', 6: 'Šest', 7: 'Sedam', 8: 'Osam' };
+
+// Menja datum, cenu i broj noćenja u bloku te ponude (i briše staraCena, jer se odnosila na prethodni termin)
 function primeni(tekst, promene) {
   promene.forEach(function (x) {
     var pocetak = tekst.indexOf('id: "' + x.id + '"');
@@ -119,10 +127,12 @@ function primeni(tekst, promene) {
     blok = blok
       .replace(/^(\s*datum: )"[^"]*"/m, function (_, a) { return a + '"' + x.novo.datum + '"'; })
       .replace(/^(\s*cena: )\d+(\.\d+)?/m, function (_, a) { return a + x.novo.cena; })
+      .replace(/\d+ noćenja/g, x.novo.noci + ' noćenja')
+      .replace(/^(\s*detalji: ")(Dva|Tri|Četiri|Pet|Šest|Sedam|Osam) noćenja/m, function (_, a) { return a + BROJEVI[x.novo.noci] + ' noćenja'; })
       .replace(/^[ \t]*staraCena:.*\n/m, '');
     tekst = tekst.slice(0, pocetak) + blok + tekst.slice(kraj);
   });
   return tekst;
 }
 
-module.exports = { izracunaj: izracunaj, primeni: primeni, citajDodatke: citajDodatke, skenerNijeUspeo: skenerNijeUspeo, opsegDatuma: opsegDatuma };
+module.exports = { NAJSKUPLJI_LET: NAJSKUPLJI_LET, izracunaj: izracunaj, primeni: primeni, citajDodatke: citajDodatke, skenerNijeUspeo: skenerNijeUspeo, opsegDatuma: opsegDatuma };

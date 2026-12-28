@@ -304,7 +304,7 @@ function stranica(d, sveDest) {
   var termini = (TERMINI[d.slug] || []).filter(function (x) {
     return x.polazak && x.povratak && x.polazak > danasIso && !uPonudi[x.polazak + '|' + x.povratak];
   }).slice(0, 5).sort(function (a, b) { return a.polazak < b.polazak ? -1 : a.polazak > b.polazak ? 1 : 0; });
-  var noci = imaPonudu ? parseInt(prva.trajanje, 10) : 0;
+  var noci = imaPonudu ? (prva.nocenja || parseInt(prva.trajanje, 10)) : 0;
   // Termini se prikazuju za destinacije do kojih se leti (i kad danas nema pronađenih datuma, zbog poziva da pošalju svoj termin)
   // Novogodišnje ponude imaju fiksne datume, pa za njih nema ovog odeljka
   var novogodisnja = d.ponude.some(function (p) { return p.kategorija === 'novagodina'; });

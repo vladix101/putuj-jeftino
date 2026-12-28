@@ -21,20 +21,20 @@ function racunaj(p, letovi, x) {
   }, x));
 }
 
-test('najjeftiniji let + dodatak, zaokruženo na 5, isti broj noćenja', function () {
-  var r = racunaj(ponuda(), [let_(20, '2027-01-20', '2027-01-22', 2), let_(48.2, '2027-01-30', '2027-02-02', 3), let_(70, '2027-01-15', '2027-01-18', 3)]);
-  assert.deepEqual(r.promene[0].novo, { cena: 230, datum: '30. jan – 2. feb 2027.' });
+test('najjeftiniji let + dodatak, zaokruženo na 5, preko granice meseca', function () {
+  var r = racunaj(ponuda(), [let_(20, '2027-01-20', '2027-01-25', 5), let_(48.2, '2027-01-30', '2027-02-02', 3), let_(70, '2027-01-15', '2027-01-18', 3)]);
+  assert.deepEqual(r.promene[0].novo, { cena: 230, datum: '30. jan – 2. feb 2027.', noci: 3 });
 });
 test('gleda samo navedenu aviokompaniju', function () {
   var r = racunaj(ponuda({ avioKompanija: 'Air Serbia' }), [let_(20, '2027-01-20', '2027-01-23', 3), let_(80, '2027-01-21', '2027-01-24', 3, 'Air Serbia')]);
   assert.equal(r.promene[0].novo.cena, 260);
 });
 test('skok preko 20% se ne objavljuje bez dozvole', function () {
-  var l = [let_(200, '2027-01-20', '2027-01-23', 3)];
+  var l = [let_(120, '2027-01-20', '2027-01-23', 3)];
   var r = racunaj(ponuda(), l);
   assert.equal(r.promene.length, 0);
   assert.match(r.upozorenja[0], /20%/);
-  assert.equal(racunaj(ponuda(), l, { dozvoliSkok: true }).promene[0].novo.cena, 380);
+  assert.equal(racunaj(ponuda(), l, { dozvoliSkok: true }).promene[0].novo.cena, 300);
 });
 test('bez dodatka samo predlaže', function () {
   var r = racunaj(ponuda(), [let_(60, '2027-01-20', '2027-01-23', 3)], { dodaci: {} });
@@ -59,6 +59,30 @@ test('neuspela provera i star notes ne menjaju cene', function () {
 test('neispravna tajna daje grešku, a ne pad', function () {
   assert.ok(C.citajDodatke('{rim: 1}').greska);
   assert.equal(C.citajDodatke('').greska, null);
+});
+
+test('sme jedna noć manje ili više, a preko 150 € ne', function () {
+  var r = racunaj(ponuda({ nocenja: 3, trajanje: '4 noćenja' }), [let_(30, '2027-01-10', '2027-01-15', 5), let_(50, '2027-01-20', '2027-01-22', 2)]);
+  assert.deepEqual(r.promene[0].novo, { cena: 230, datum: '20–22. jan 2027.', noci: 2 });
+  assert.equal(racunaj(ponuda(), [let_(151, '2027-01-20', '2027-01-23', 3)], { dozvoliSkok: true }).promene.length, 0);
+});
+test('pri istoj ceni prednost ima željeni broj noćenja', function () {
+  var r = racunaj(ponuda(), [let_(50, '2027-01-20', '2027-01-22', 2), let_(50, '2027-01-21', '2027-01-24', 3)]);
+  assert.equal(r.promene[0].novo.noci, 3);
+});
+test('broj noćenja se menja u svim tekstovima, a polje nocenja ostaje', function () {
+  var t = fs.readFileSync(path.join(__dirname, '../ponude.js'), 'utf8');
+  var o = { window: {} }; vm.runInNewContext(t, o);
+  o.window.PONUDE.forEach(function (p) {
+    var n = { window: {} };
+    vm.runInNewContext(C.primeni(t, [{ id: p.id, novo: { cena: 199, datum: 'x', noci: 6 } }]), n);
+    var q = n.window.PONUDE.find(function (z) { return z.id === p.id; });
+    assert.equal(q.trajanje, '6 noćenja');
+    assert.match(q.detalji, /^Šest noćenja/);
+    assert.match(q.ukljuceno.join(), /6 noćenja/);
+    assert.equal(q.nocenja, p.nocenja);
+    assert.doesNotMatch(JSON.stringify(q), /[2-5] noćenja/);
+  });
 });
 
 /* Ceo tok nad kopijom projekta */
